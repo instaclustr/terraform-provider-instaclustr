@@ -52,6 +52,9 @@ The following terms are used to describe attributes in the schema of this data s
 *___tiered_storage___*<br>
 <ins>Type</ins>: nested block, read-only, see [tiered_storage](#nested--tiered_storage) for nested schema<br>
 <br>Enable Tiered Storage for Kafka<br><br>
+*___provisioning_errors___*<br>
+<ins>Type</ins>: repeatable nested block, read-only, see [provisioning_errors](#nested--provisioning_errors) for nested schema<br>
+<br>Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br><br>
 *___aws_capacity_reservations___*<br>
 <ins>Type</ins>: repeatable nested block, read-only, see [aws_capacity_reservations](#nested--aws_capacity_reservations) for nested schema<br>
 <br>AWS On-Demand Capacity Reservations to launch nodes into, one per rack and instance type. Only available for BYOC clusters.<br><br>
@@ -389,6 +392,22 @@ Enable Tiered Storage for Kafka<br>
 *___s3_settings___*<br>
 <ins>Type</ins>: nested block, read-only, see [s3_settings](#nested--s3_settings) for nested schema<br>
 <br>Defines the information to access S3 bucket used for remote storage.   Access could be provided via Access and Secret key pair or IAM Role ARN. If neither is provided, access policy is defaulted to be provided later.<br><br>
+<a id="nested--provisioning_errors"></a>
+## Nested schema for `provisioning_errors`
+Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br>
+### Read-only attributes
+*___scope_id___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>ID of the cluster, data centre or node the error applies to.<br><br>
+*___scope___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Level the error applies to.<br><br>
+*___message___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Description of the provisioning error.<br><br>
+*___error_type___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Type of provisioning error.<br><br>
 <a id="nested--delete_node_operations"></a>
 ## Nested schema for `delete_node_operations`
 

@@ -134,7 +134,7 @@ The following terms are used to describe attributes in the schema of this resour
 <br>Ingest nodes settings.<br><br>
 *___opensearch_version___*<br>
 <ins>Type</ins>: string, optional, immutable<br>
-<ins>Constraints</ins>: pattern: `([0-9]+\.){2}[0-9]+`<br><br>Version of OpenSearch to run on the cluster.  Must be provided if `opensearchMajorVersion` is not provided. Available versions: <ul> <li>`2.19.5`</li> <li>`2.19.6`</li> <li>`3.9.0`</li> </ul><br><br>
+<ins>Constraints</ins>: pattern: `([0-9]+\.){2}[0-9]+`<br><br>Version of OpenSearch to run on the cluster.  Must be provided if `opensearchMajorVersion` is not provided. Available versions: <ul> <li>`2.19.6`</li> <li>`2.19.7`</li> <li>`3.9.0`</li> </ul><br><br>
 *___two_factor_delete___*<br>
 <ins>Type</ins>: nested block, optional, updatable, see [two_factor_delete](#nested--two_factor_delete) for nested schema<br>
 <br>
@@ -190,6 +190,9 @@ The following terms are used to describe attributes in the schema of this resour
 *___default_username___*<br>
 <ins>Type</ins>: string, read-only<br>
 <br>Username of the default user created for the OpenSearch cluster.<br><br>
+*___provisioning_errors___*<br>
+<ins>Type</ins>: repeatable nested block, read-only, see [provisioning_errors](#nested--provisioning_errors) for nested schema<br>
+<br>Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br><br>
 *___id___*<br>
 <ins>Type</ins>: string, read-only<br>
 <br>ID of the cluster.<br><br>
@@ -378,6 +381,22 @@ Examples:
 - Shared VPC subnetwork URI: <code>projects/{riyoa-gcp-host-project-name}/regions/{region-id}/subnetworks/{subnetwork-name}</code>.
 
 <br><br>
+<a id="nested--provisioning_errors"></a>
+## Nested schema for `provisioning_errors`
+Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br>
+### Read-only attributes
+*___scope_id___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>ID of the cluster, data centre or node the error applies to.<br><br>
+*___scope___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Level the error applies to.<br><br>
+*___message___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Description of the provisioning error.<br><br>
+*___error_type___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Type of provisioning error.<br><br>
 <a id="nested--aws_capacity_reservations"></a>
 ## Nested schema for `aws_capacity_reservations`
 AWS On-Demand Capacity Reservations to launch nodes into, one per rack and instance type. Only available for BYOC clusters.<br>
@@ -528,7 +547,7 @@ List of openSearch dashboards settings<br>
 <br>OIDC provider<br><br>
 *___version___*<br>
 <ins>Type</ins>: string, optional, immutable<br>
-<ins>Constraints</ins>: pattern: `(^$|opensearch-dashboards:[0-9]+\.[0-9]+\.[0-9]+)`<br><br>Version of dashboard to run on the cluster. Available versions: <ul> <li>`3.9.0`</li> <li>`2.19.5`</li> <li>`2.19.6`</li> </ul><br><br>
+<ins>Constraints</ins>: pattern: `(^$|opensearch-dashboards:[0-9]+\.[0-9]+\.[0-9]+)`<br><br>Version of dashboard to run on the cluster. Available versions: <ul> <li>`3.9.0`</li> <li>`2.19.7`</li> <li>`2.19.6`</li> </ul><br><br>
 ### Read-only attributes
 *___url___*<br>
 <ins>Type</ins>: string, read-only<br>

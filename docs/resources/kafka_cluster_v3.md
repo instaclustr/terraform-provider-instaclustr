@@ -141,6 +141,9 @@ Kafka 3.6.1 and later will use KRaft instead of Zookeeper unless this is specifi
 *___status___*<br>
 <ins>Type</ins>: string, read-only<br>
 <br>Status of the cluster.<br><br>
+*___provisioning_errors___*<br>
+<ins>Type</ins>: repeatable nested block, read-only, see [provisioning_errors](#nested--provisioning_errors) for nested schema<br>
+<br>Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br><br>
 *___id___*<br>
 <ins>Type</ins>: string, read-only<br>
 <br>ID of the cluster.<br><br>
@@ -499,6 +502,22 @@ The custom listeners to create for a kafka cluster along with the default one.<b
 *___types___*<br>
 <ins>Type</ins>: list of strings, read-only<br>
 <ins>Constraints</ins>: minimum items: 1, maximum items: 2, allowed values: [ `PUBLIC`, `PRIVATE`, `MTLS` ]<br><br>
+<a id="nested--provisioning_errors"></a>
+## Nested schema for `provisioning_errors`
+Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br>
+### Read-only attributes
+*___scope_id___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>ID of the cluster, data centre or node the error applies to.<br><br>
+*___scope___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Level the error applies to.<br><br>
+*___message___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Description of the provisioning error.<br><br>
+*___error_type___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Type of provisioning error.<br><br>
 <a id="nested--delete_node_operations"></a>
 ## Nested schema for `delete_node_operations`
 

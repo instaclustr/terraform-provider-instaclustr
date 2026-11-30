@@ -40,6 +40,9 @@ The following terms are used to describe attributes in the schema of this data s
 *___cassandra_version___*<br>
 <ins>Type</ins>: string, read-only<br>
 <ins>Constraints</ins>: pattern: `[0-9]+\.[0-9]+\.[0-9]+`<br><br>Version of Cassandra to run on the cluster. Available versions: <ul> <li>`4.0.19`</li> <li>`4.1.12`</li> <li>`4.1.10`</li> <li>`4.0.21`</li> <li>`5.0.9`</li> <li>`5.0.6`</li> </ul><br><br>
+*___provisioning_errors___*<br>
+<ins>Type</ins>: repeatable nested block, read-only, see [provisioning_errors](#nested--provisioning_errors) for nested schema<br>
+<br>Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br><br>
 *___aws_capacity_reservations___*<br>
 <ins>Type</ins>: repeatable nested block, read-only, see [aws_capacity_reservations](#nested--aws_capacity_reservations) for nested schema<br>
 <br>AWS On-Demand Capacity Reservations to launch nodes into, one per rack and instance type. Only available for BYOC clusters.<br><br>
@@ -311,6 +314,22 @@ Cluster DNS hosted zones for this data centre: each entry is a DNS domain with t
 *___hosted_zone_id___*<br>
 <ins>Type</ins>: string, read-only<br>
 <br>AWS Route 53 hosted zone ID for this zone (e.g. Z123...), when provisioned.<br><br>
+<a id="nested--provisioning_errors"></a>
+## Nested schema for `provisioning_errors`
+Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br>
+### Read-only attributes
+*___scope_id___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>ID of the cluster, data centre or node the error applies to.<br><br>
+*___scope___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Level the error applies to.<br><br>
+*___message___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Description of the provisioning error.<br><br>
+*___error_type___*<br>
+<ins>Type</ins>: string, read-only<br>
+<br>Type of provisioning error.<br><br>
 <a id="nested--delete_node_operations"></a>
 ## Nested schema for `delete_node_operations`
 
