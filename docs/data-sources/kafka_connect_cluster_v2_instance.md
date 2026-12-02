@@ -36,7 +36,7 @@ The following terms are used to describe attributes in the schema of this data s
 <br>Status of the cluster.<br><br>
 *___kafka_connect_version___*<br>
 <ins>Type</ins>: string, read-only<br>
-<ins>Constraints</ins>: pattern: `[0-9]+\.[0-9]+\.[0-9]+`<br><br>Version of Kafka connect to run on the cluster. Available versions: <ul> <li>`3.9.2`</li> <li>`4.3.1`</li> <li>`4.2.1`</li> </ul><br><br>
+<ins>Constraints</ins>: pattern: `[0-9]+\.[0-9]+\.[0-9]+`<br><br>Version of Kafka connect to run on the cluster. Available versions: <ul> <li>`3.9.2`</li> <li>`4.3.2`</li> <li>`4.3.1`</li> <li>`4.2.2`</li> <li>`4.2.1`</li> </ul><br><br>
 *___provisioning_errors___*<br>
 <ins>Type</ins>: repeatable nested block, read-only, see [provisioning_errors](#nested--provisioning_errors) for nested schema<br>
 <br>Latest provisioning errors for the cluster, its data centres and nodes that are currently FAILED, DEFERRED or GENESIS.<br><br>
