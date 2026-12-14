@@ -948,6 +948,8 @@ github.com/instaclustr/terraform-provider-openapi/v3 v3.0.1-0.20250228052515-445
 github.com/instaclustr/terraform-provider-openapi/v3 v3.0.1-0.20250228052515-445543699e6b/go.mod h1:qMta7pmOdFcJQnIb+ulmrpMXmEGj7MGq8CfQCjHGgLM=
 github.com/instaclustr/terraform-provider-openapi/v3 v3.0.1-0.20261211072040-6618f5235535 h1:OPWiYVmAMI2JUitxH9pgAXKBGAvRb3EodSzsMXXFMhI=
 github.com/instaclustr/terraform-provider-openapi/v3 v3.0.1-0.20261211072040-6618f5235535/go.mod h1:qMta7pmOdFcJQnIb+ulmrpMXmEGj7MGq8CfQCjHGgLM=
+github.com/instaclustr/terraform-provider-openapi/v3 v3.0.1-0.20261214055117-c9aa1a5d6efa h1:haFs+8fSZsMWzfKE8NWBxsnvM67Xr2EmcfJyIwRbm8k=
+github.com/instaclustr/terraform-provider-openapi/v3 v3.0.1-0.20261214055117-c9aa1a5d6efa/go.mod h1:qMta7pmOdFcJQnIb+ulmrpMXmEGj7MGq8CfQCjHGgLM=
 github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 h1:BQSFePA1RWJOlocH6Fxy8MmwDt+yVQYULKfN0RoTN8A=
 github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99/go.mod h1:1lJo3i6rXxKeerYnT8Nvf0QmHCRC1n8sfWVwXF2Frvo=
 github.com/jessevdk/go-flags v1.4.0/go.mod h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJSGM75WSRxI=
